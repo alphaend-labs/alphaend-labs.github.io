@@ -3,123 +3,121 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AlphaEnd Labs — End-to-End Intelligence, Infinite Alpha</title>
-<meta name="description" content="AlphaEnd Labs — a frontier quantitative research lab building end-to-end financial intelligence, from factor mining to terminal execution." />
+<title>AlphaEnd Labs — Quantitative Factor Research</title>
+<meta name="description" content="AlphaEnd Labs — a ten-person research lab applying large language models to quantitative factor discovery." />
 <style>
 :root{
-  color-scheme: dark;
-  --bg:#0A0E14; --bg-elev:#111722; --bg-elev2:#161d29;
-  --line:#1E2733; --line-strong:#2B3644;
-  --fg:#E7ECF3; --fg-muted:#8B97A8; --fg-dim:#5A6472;
-  --accent:#E3B15C; --accent-bright:#F3C879; --accent-soft:rgba(227,177,92,.13);
-  --noise:#39465A;
+  --bg:#F7F9FB; --bg-elev:#FFFFFF; --bg-tint:#EEF3FB;
+  --line:#E4E9F0; --line-strong:#D3DBE5;
+  --fg:#0F1723; --fg-muted:#57626F; --fg-dim:#8A94A2;
+  --accent:#2A5BD7; --accent-bright:#3E70F0; --accent-soft:rgba(42,91,215,.08);
+  --noise:#B7C0CC;
   --font-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
   --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
   --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,"Cascadia Code",Consolas,monospace;
   --maxw:1080px;
 }
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0C1017; --bg-elev:#141B25; --bg-tint:#111A2A;
+    --line:#1F2833; --line-strong:#2C3745;
+    --fg:#E9EDF3; --fg-muted:#98A2B1; --fg-dim:#616C7B;
+    --accent:#5B8DF0; --accent-bright:#7BA6F7; --accent-soft:rgba(91,141,240,.12);
+    --noise:#33404F;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F7F9FB; --bg-elev:#FFFFFF; --bg-tint:#EEF3FB;
+  --line:#E4E9F0; --line-strong:#D3DBE5;
+  --fg:#0F1723; --fg-muted:#57626F; --fg-dim:#8A94A2;
+  --accent:#2A5BD7; --accent-bright:#3E70F0; --accent-soft:rgba(42,91,215,.08);
+  --noise:#B7C0CC;
+}
+:root[data-theme="dark"]{
+  --bg:#0C1017; --bg-elev:#141B25; --bg-tint:#111A2A;
+  --line:#1F2833; --line-strong:#2C3745;
+  --fg:#E9EDF3; --fg-muted:#98A2B1; --fg-dim:#616C7B;
+  --accent:#5B8DF0; --accent-bright:#7BA6F7; --accent-soft:rgba(91,141,240,.12);
+  --noise:#33404F;
+}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
   margin:0; background:var(--bg); color:var(--fg);
-  font-family:var(--font-body); line-height:1.65;
+  font-family:var(--font-body); line-height:1.62;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  overflow-x:hidden;
 }
 a{color:inherit; text-decoration:none;}
-.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
-.eyebrow{
-  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.22em;
-  text-transform:uppercase; color:var(--fg-dim);
-}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+.eyebrow{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
 .accent{color:var(--accent);}
 
-/* ---------- nav ---------- */
-header{position:absolute; top:0; left:0; right:0; z-index:5;}
-nav{display:flex; align-items:center; justify-content:space-between; padding:26px 28px; max-width:var(--maxw); margin:0 auto;}
-.mark{display:flex; align-items:center; gap:.6rem; font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; font-size:1.02rem;}
-.glyph{width:13px; height:13px; position:relative;}
-.glyph::before,.glyph::after{content:""; position:absolute; inset:0; border:1.5px solid var(--accent);}
-.glyph::before{clip-path:polygon(0 0,100% 0,0 100%); opacity:.55;}
+/* nav */
+nav{display:flex; align-items:center; justify-content:space-between; max-width:var(--maxw); margin:0 auto; padding:24px 32px;}
+.mark{display:flex; align-items:center; gap:.6rem; font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; font-size:1.03rem;}
+.glyph{width:12px; height:12px; position:relative; display:inline-block;}
+.glyph::before,.glyph::after{content:""; position:absolute; inset:0; background:var(--accent);}
+.glyph::before{clip-path:polygon(0 0,100% 0,0 100%); opacity:.5;}
 .glyph::after{clip-path:polygon(100% 0,100% 100%,0 100%);}
-.navlinks{display:flex; gap:26px; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.04em; color:var(--fg-muted);}
+.navlinks{display:flex; gap:28px; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; color:var(--fg-muted);}
 .navlinks a{transition:color .18s ease;}
-.navlinks a:hover{color:var(--fg);}
-@media(max-width:640px){.navlinks{display:none;}}
+.navlinks a:hover{color:var(--accent);}
+@media(max-width:600px){.navlinks{display:none;}}
 
-/* ---------- hero ---------- */
-.hero{position:relative; min-height:100svh; display:flex; align-items:center; overflow:hidden;}
-#sig{position:absolute; inset:0; width:100%; height:100%; z-index:0;}
-.hero::after{content:""; position:absolute; inset:0; z-index:1;
-  background:radial-gradient(120% 90% at 15% 30%, transparent 30%, rgba(10,14,20,.55) 72%, var(--bg) 100%);
-  pointer-events:none;}
-.hero-inner{position:relative; z-index:2; width:100%; padding:120px 0 90px;}
-.hero h1{
-  font-family:var(--font-display); font-weight:800;
-  font-size:clamp(2.7rem,7.4vw,5.3rem); line-height:1.02; letter-spacing:-.03em;
-  margin:.9rem 0 0; text-wrap:balance; max-width:16ch;
-}
-.hero .lead{
-  margin:1.7rem 0 0; max-width:46ch; color:var(--fg-muted);
-  font-size:clamp(1.02rem,1.7vw,1.22rem); line-height:1.55;
-}
-.hero .vision-zh{
-  margin:1.5rem 0 0; font-size:1rem; color:var(--fg-dim); letter-spacing:.01em;
-  max-width:40ch; border-left:2px solid var(--line-strong); padding-left:14px;
-}
-.scrollcue{margin-top:3.4rem; display:inline-flex; align-items:center; gap:10px;
-  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg-dim);}
-.scrollcue .bar{width:44px; height:1px; background:linear-gradient(90deg,var(--accent),transparent);}
+/* hero */
+.hero{padding:clamp(70px,14vh,140px) 0 clamp(48px,7vh,80px);}
+.hero h1{font-family:var(--font-display); font-weight:800; font-size:clamp(2.6rem,7vw,5rem); line-height:1.03; letter-spacing:-.035em; margin:1.1rem 0 0; max-width:15ch; text-wrap:balance;}
+.hero .lead{margin:1.9rem 0 0; max-width:56ch; color:var(--fg-muted); font-size:clamp(1.05rem,1.7vw,1.24rem); line-height:1.6;}
+.hero .meta{margin:2rem 0 0; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.05em; color:var(--fg-dim);}
 
-/* ---------- section frame ---------- */
-section.block{padding:clamp(70px,11vw,130px) 0; border-top:1px solid var(--line);}
-.block-head{display:flex; align-items:baseline; gap:18px; margin-bottom:44px; flex-wrap:wrap;}
-.block-head h2{font-family:var(--font-display); font-weight:750; letter-spacing:-.02em;
-  font-size:clamp(1.5rem,3vw,2.15rem); margin:0; text-wrap:balance;}
-.idx{font-family:var(--font-mono); font-size:.74rem; color:var(--accent); letter-spacing:.1em;}
+/* signal band */
+.band{position:relative; height:150px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-elev);}
+#sig{display:block; width:100%; height:100%;}
+.band .cap{position:absolute; left:32px; bottom:12px; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fg-dim);}
 
-/* ---------- about ---------- */
-.about-grid{display:grid; grid-template-columns:1fr; gap:26px; max-width:62ch;}
-.about-grid p{margin:0; font-size:clamp(1.05rem,1.7vw,1.24rem); line-height:1.62; color:var(--fg);}
-.about-grid p.sub{font-size:1rem; color:var(--fg-muted);}
-.creed{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;}
-.creed span{font-family:var(--font-mono); font-size:.76rem; letter-spacing:.06em; color:var(--fg-muted);
-  border:1px solid var(--line-strong); border-radius:999px; padding:6px 13px;}
+/* section */
+section.block{padding:clamp(72px,12vw,140px) 0;}
+section.block + section.block{border-top:1px solid var(--line);}
+.label{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:26px;}
+.block h2{font-family:var(--font-display); font-weight:750; letter-spacing:-.025em; font-size:clamp(1.7rem,3.3vw,2.5rem); margin:0; text-wrap:balance; max-width:20ch;}
 
-/* ---------- systems ---------- */
-.systems{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px;}
-.card{position:relative; display:flex; flex-direction:column; gap:12px;
-  background:var(--bg-elev); border:1px solid var(--line); border-radius:14px;
-  padding:24px 24px 22px; transition:border-color .2s ease, transform .2s ease, background .2s ease;}
-.card:hover{border-color:var(--line-strong); transform:translateY(-3px); background:var(--bg-elev2);}
-.card .meta{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-dim);}
-.card h3{font-family:var(--font-display); font-weight:700; font-size:1.24rem; letter-spacing:-.01em; margin:0;}
-.card p{margin:0; color:var(--fg-muted); font-size:.96rem; line-height:1.55; flex:1;}
-.card .go{font-family:var(--font-mono); font-size:.76rem; color:var(--fg-muted); display:inline-flex; align-items:center; gap:8px; transition:color .18s ease, gap .18s ease;}
-.card:hover .go{color:var(--accent); gap:12px;}
-.card.static{cursor:default;}
-.card.static:hover{transform:none;}
+/* about */
+.about-body{margin-top:30px; max-width:60ch; display:flex; flex-direction:column; gap:22px;}
+.about-body p{margin:0; font-size:clamp(1.06rem,1.7vw,1.24rem); line-height:1.62;}
+.about-body p.sub{font-size:1.02rem; color:var(--fg-muted);}
+.creed{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
+.creed span{font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em; color:var(--fg-muted); border:1px solid var(--line-strong); border-radius:999px; padding:6px 13px;}
 
-/* ---------- taglines ---------- */
-.taglines{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
-.tag{padding:34px 28px; border-right:1px solid var(--line);}
-.tag:last-child{border-right:none;}
-.tag .n{font-family:var(--font-mono); font-size:.72rem; color:var(--accent); letter-spacing:.1em;}
-.tag .t{font-family:var(--font-display); font-weight:700; font-size:1.28rem; letter-spacing:-.01em; margin-top:14px; line-height:1.2; text-wrap:balance;}
-.tag .z{margin-top:8px; color:var(--fg-dim); font-size:.86rem;}
-@media(max-width:760px){.tag{border-right:none; border-bottom:1px solid var(--line);} .tag:last-child{border-bottom:none;}}
+/* systems */
+.systems{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:8px;}
+.card{display:flex; flex-direction:column; gap:12px; background:var(--bg-elev); border:1px solid var(--line); border-radius:14px; padding:26px 26px 24px; transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;}
+a.card:hover{border-color:var(--accent); transform:translateY(-3px); box-shadow:0 12px 30px -18px var(--accent-soft);}
+.card .meta{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; color:var(--fg-dim);}
+.card h3{font-family:var(--font-display); font-weight:700; font-size:1.26rem; letter-spacing:-.01em; margin:0;}
+.card p{margin:0; color:var(--fg-muted); font-size:.98rem; line-height:1.58; flex:1;}
+.card .go{font-family:var(--font-mono); font-size:.76rem; color:var(--accent); display:inline-flex; align-items:center; gap:8px; transition:gap .18s ease;}
+a.card:hover .go{gap:12px;}
+.roadmap{margin-top:20px; font-family:var(--font-mono); font-size:.8rem; color:var(--fg-dim); letter-spacing:.02em;}
 
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line); padding:56px 0 46px;}
-.foot-grid{display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap;}
-.foot-grid .big{font-family:var(--font-display); font-weight:800; font-size:clamp(1.5rem,4vw,2.3rem); letter-spacing:-.02em; line-height:1.05;}
+/* approach */
+.principles{margin-top:10px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+.pr{padding:30px 28px; border-right:1px solid var(--line);}
+.pr:last-child{border-right:none;}
+.pr h4{font-family:var(--font-display); font-weight:700; font-size:1.1rem; letter-spacing:-.01em; margin:0 0 12px; display:flex; align-items:center; gap:10px;}
+.pr h4::before{content:""; width:7px; height:7px; background:var(--accent); border-radius:2px; transform:rotate(45deg);}
+.pr p{margin:0; color:var(--fg-muted); font-size:.96rem; line-height:1.58;}
+@media(max-width:820px){.pr{border-right:none; border-bottom:1px solid var(--line);} .pr:last-child{border-bottom:none;}}
+
+/* footer */
+footer{border-top:1px solid var(--line); padding:64px 0 48px;}
+.foot{display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap;}
+.foot .big{font-family:var(--font-display); font-weight:800; font-size:clamp(1.5rem,3.6vw,2.3rem); letter-spacing:-.025em; line-height:1.06; max-width:14ch;}
 .foot-links{display:flex; flex-direction:column; gap:10px; font-family:var(--font-mono); font-size:.82rem; color:var(--fg-muted); text-align:right;}
 .foot-links a{transition:color .18s ease;}
 .foot-links a:hover{color:var(--accent);}
-.legal{margin-top:40px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
-  font-family:var(--font-mono); font-size:.72rem; color:var(--fg-dim); letter-spacing:.04em;}
+.legal{margin-top:44px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:var(--font-mono); font-size:.72rem; color:var(--fg-dim); letter-spacing:.03em;}
 
-.reveal{opacity:0; transform:translateY(16px); transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1);}
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.2,.6,.2,1), transform .6s cubic-bezier(.2,.6,.2,1);}
 .reveal.in{opacity:1; transform:none;}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;}}
 </style>
@@ -129,6 +127,7 @@ footer{border-top:1px solid var(--line); padding:56px 0 46px;}
   <nav>
     <a class="mark" href="#top"><span class="glyph"></span>AlphaEnd&nbsp;Labs</a>
     <div class="navlinks">
+      <a href="#about">About</a>
       <a href="#systems">Systems</a>
       <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
@@ -138,29 +137,30 @@ footer{border-top:1px solid var(--line); padding:56px 0 46px;}
 
 <main id="top">
   <section class="hero">
-    <canvas id="sig" aria-hidden="true"></canvas>
-    <div class="hero-inner wrap">
-      <span class="eyebrow">Frontier Quantitative Research Lab</span>
-      <h1>End-to-End Intelligence,<br><span class="accent">Infinite Alpha.</span></h1>
-      <p class="lead">Stripping market noise to redefine the frontier of quantitative trading — from raw feature to terminal execution, closed as a single intelligent loop.</p>
-      <p class="vision-zh">以端到端深度智能,重构金融因子的涌现边界。</p>
-      <div class="scrollcue"><span class="bar"></span>Scroll</div>
+    <div class="wrap">
+      <span class="eyebrow">LLM-Driven Quantitative Factor Research</span>
+      <h1>Where Noise Ends,<br><span class="accent">Alpha Begins.</span></h1>
+      <p class="lead">AlphaEnd Labs applies large language models to quantitative factor discovery — searching wide, selecting hard, and keeping only the signal that survives out of sample.</p>
+      <p class="meta">A ten-person research lab.</p>
     </div>
   </section>
 
+  <div class="band">
+    <canvas id="sig" aria-hidden="true"></canvas>
+    <span class="cap">Noise → Signal</span>
+  </div>
+
   <section class="block" id="about">
     <div class="wrap">
-      <div class="block-head reveal">
-        <span class="idx">01</span>
-        <h2>A ten-person lab at the frontier of financial AI.</h2>
-      </div>
-      <div class="about-grid reveal">
-        <p>AlphaEnd Labs builds the core technology of next-generation quantitative trading. Our work spans fully-automated factor-mining pipelines and an end-to-end ecosystem of financial agents — from the lowest-level feature engineering to terminal execution, closed as one AI loop.</p>
-        <p class="sub">Not a conventional quant shop. A small, senior team of AI scientists and quant researchers, moving with the code velocity of a lab and the discipline of a trading desk.</p>
+      <div class="label reveal">About</div>
+      <h2 class="reveal">We mine the signal that survives the noise.</h2>
+      <div class="about-body reveal">
+        <p>AlphaEnd Labs is a ten-person research lab bringing large language models to quantitative factor discovery. Our systems generate, mutate, and cross over factor hypotheses under structured quality gates — then distil them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
+        <p class="sub">We believe the edge comes from search breadth times selection discipline — not from any single factor being clever.</p>
         <div class="creed">
-          <span>Data as foundation</span>
-          <span>Algorithms at the limit</span>
-          <span>Closed-loop by design</span>
+          <span>Search breadth</span>
+          <span>Selection discipline</span>
+          <span>Out-of-sample honesty</span>
         </div>
       </div>
     </div>
@@ -168,54 +168,42 @@ footer{border-top:1px solid var(--line); padding:56px 0 46px;}
 
   <section class="block" id="systems">
     <div class="wrap">
-      <div class="block-head reveal">
-        <span class="idx">02</span>
-        <h2>Systems</h2>
-      </div>
-      <div class="systems">
-        <a class="card reveal" href="https://github.com/alphaend-labs/alpha-loop">
-          <span class="meta">Daily · Factor Generation</span>
+      <div class="label reveal">Systems</div>
+      <h2 class="reveal">What we build.</h2>
+      <div class="systems reveal" style="margin-top:38px;">
+        <a class="card" href="https://github.com/alphaend-labs/alpha-loop">
+          <span class="meta">Factor Generation</span>
           <h3>alpha-loop</h3>
-          <p>An LLM-driven, self-evolving factor-mining framework — hypotheses generated, mutated, and crossed over under structured quality gates, then distilled into a validated factor library.</p>
+          <p>An LLM-driven, self-evolving factor-mining framework — diversified parallel search, trajectory-level evolution, and structured quality gates, distilled into a validated factor library.</p>
           <span class="go">View repository →</span>
         </a>
-        <a class="card reveal" href="https://github.com/alphaend-labs/stock-benchmark">
-          <span class="meta">Daily · Model Benchmark</span>
+        <a class="card" href="https://github.com/alphaend-labs/stock-benchmark">
+          <span class="meta">Model Evaluation</span>
           <h3>stock-benchmark</h3>
-          <p>A benchmark that pits time-series architectures against one another as alpha combiners — turning a basket of factors into one prediction, then into a cost-aware portfolio.</p>
+          <p>A benchmark that pits time-series architectures against one another as alpha combiners — turning a factor library into a single prediction, then a cost-aware portfolio.</p>
           <span class="go">View repository →</span>
         </a>
-        <div class="card static reveal">
-          <span class="meta">Microstructure · Infrastructure</span>
-          <h3>HF &amp; Data Stack</h3>
-          <p>Tick-level ingestion into columnar storage, order-book reconstruction in Rust, and high-frequency factor mining — the substrate beneath the research layer.</p>
-          <span class="go" style="color:var(--fg-dim)">Internal</span>
-        </div>
       </div>
+      <p class="roadmap reveal">On the roadmap — neutralization, portfolio construction, high-frequency signals, and end-to-end execution.</p>
     </div>
   </section>
 
   <section class="block" id="approach">
     <div class="wrap">
-      <div class="block-head reveal">
-        <span class="idx">03</span>
-        <h2>Where noise ends, alpha begins.</h2>
-      </div>
-      <div class="taglines reveal">
-        <div class="tag">
-          <span class="n">/01</span>
-          <div class="t">Data Input.<br>Alpha Output.</div>
-          <div class="z">端到端,数据进,阿尔法出</div>
+      <div class="label reveal">Approach</div>
+      <h2 class="reveal">Method, not hype.</h2>
+      <div class="principles reveal" style="margin-top:38px;">
+        <div class="pr">
+          <h4>Search breadth</h4>
+          <p>Every idea fans out into ten diversified planning directions, evolved through mutation and crossover — hundreds of candidates, not a handful.</p>
         </div>
-        <div class="tag">
-          <span class="n">/02</span>
-          <div class="t">Where Noise Ends,<br>Alpha Begins.</div>
-          <div class="z">噪音终结之地,阿尔法启航之处</div>
+        <div class="pr">
+          <h4>Selection discipline</h4>
+          <p>A multi-stage validated-pool pipeline — executable filtering, correlation de-duplication, adaptive thresholds — keeps only robust, low-correlation factors.</p>
         </div>
-        <div class="tag">
-          <span class="n">/03</span>
-          <div class="t">Decoding High-Entropy Markets.</div>
-          <div class="z">用深度智能破译高熵市场</div>
+        <div class="pr">
+          <h4>Evaluation hygiene</h4>
+          <p>Mining feedback and final evaluation are strictly separated. The test years are never seen during search — so the numbers mean what they say.</p>
         </div>
       </div>
     </div>
@@ -223,8 +211,8 @@ footer{border-top:1px solid var(--line); padding:56px 0 46px;}
 
   <footer id="contact">
     <div class="wrap">
-      <div class="foot-grid">
-        <div class="big">End-to-End Intelligence,<br><span class="accent">Infinite Alpha.</span></div>
+      <div class="foot">
+        <div class="big">Where Noise Ends,<br><span class="accent">Alpha Begins.</span></div>
         <div class="foot-links">
           <a href="mailto:hello@alphaendlabs.com">hello@alphaendlabs.com</a>
           <a href="https://github.com/alphaend-labs">github.com/alphaend-labs</a>
@@ -240,96 +228,48 @@ footer{border-top:1px solid var(--line); padding:56px 0 46px;}
 
 <script>
 (function(){
-  var canvas=document.getElementById('sig');
-  if(!canvas) return;
-  var ctx=canvas.getContext('2d');
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var W,H,DPR,pts=[],N,front=0,t=0;
-  var GOLD=[227,177,92], NOISE=[57,70,90];
-
-  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v);}
-  function signalY(x){ // smooth composite "alpha curve" across width, normalized 0..1 domain
-    return 0.5
-      + 0.20*Math.sin(x*6.0+0.6)
-      + 0.10*Math.sin(x*13.0+1.7)
-      + 0.05*Math.sin(x*24.0);
-  }
-  function resize(){
-    DPR=Math.min(window.devicePixelRatio||1,2);
-    W=canvas.clientWidth; H=canvas.clientHeight;
-    canvas.width=W*DPR; canvas.height=H*DPR;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    build();
-  }
-  function build(){
-    N=Math.max(60,Math.min(150,Math.floor(W/9)));
-    pts=[];
+  var canvas=document.getElementById('sig'); if(!canvas) return;
+  var ctx=canvas.getContext('2d'); var W,H,DPR;
+  function cssvar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');var n=parseInt(h,16);return [(n>>16)&255,(n>>8)&255,n&255];}
+  function rand(i){var x=Math.sin(i*127.1+31.7)*43758.5453; return x-Math.floor(x);}
+  function signalY(x){return 0.5+0.16*Math.sin(x*5.2+0.5)+0.07*Math.sin(x*11.0+1.6)+0.035*Math.sin(x*21.0);}
+  function smooth(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t);}
+  function draw(){
+    var accent=hexToRgb(cssvar('--accent')||'#2A5BD7');
+    var noise=hexToRgb(cssvar('--noise')||'#B7C0CC');
+    ctx.clearRect(0,0,W,H);
+    var N=Math.max(70,Math.min(170,Math.floor(W/8)));
+    var line=[];
     for(var i=0;i<N;i++){
       var x=i/(N-1);
-      pts.push({x:x, ny:Math.random(), phase:Math.random()*6.28, spd:0.15+Math.random()*0.5});
-    }
-  }
-  function lerp(a,b,t){return a+(b-a)*t;}
-  function mix(c1,c2,t){return 'rgba('+Math.round(lerp(c1[0],c2[0],t))+','+Math.round(lerp(c1[1],c2[1],t))+','+Math.round(lerp(c1[2],c2[2],t))+',';}
-
-  function frame(){
-    t+=0.006;
-    ctx.clearRect(0,0,W,H);
-    // sweeping resolution front, ping-pongs across the field
-    front=(Math.sin(t*0.9)*0.5+0.5); // 0..1
-    var linePts=[];
-    for(var i=0;i<N;i++){
-      var p=pts[i];
-      // per-point resolved amount: how far the front has passed this x (soft edge)
-      var d=(front-p.x)*3.2;
-      var res=Math.max(0,Math.min(1,d+0.5));
-      // noise position drifts slowly; signal position from curve
-      var noiseY=p.ny + 0.06*Math.sin(t*p.spd*3+p.phase);
-      noiseY=(noiseY%1+1)%1;
-      var sigY=signalY(p.x);
-      var y=lerp(noiseY,sigY,res);
-      var px=p.x*W, py=y*H;
-      var col=mix(NOISE,GOLD,res);
-      var r=lerp(1.1,1.8,res);
+      var res=smooth(0.12,0.82,x);
+      var ny=rand(i)*0.7+0.15;
+      var y=ny+(signalY(x)-ny)*res;
+      var px=x*W, py=y*H;
+      var r=(255-(255-accent[0]))*0; // noop keep simple
+      var cr=Math.round(noise[0]+(accent[0]-noise[0])*res);
+      var cg=Math.round(noise[1]+(accent[1]-noise[1])*res);
+      var cb=Math.round(noise[2]+(accent[2]-noise[2])*res);
       ctx.beginPath();
-      ctx.fillStyle=col+(0.16+0.5*res)+')';
-      ctx.arc(px,py,r,0,6.2832);
-      ctx.fill();
-      if(res>0.55) linePts.push([px,py,res]);
+      ctx.fillStyle='rgba('+cr+','+cg+','+cb+','+(0.28+0.42*res)+')';
+      ctx.arc(px,py,1.1+0.9*res,0,6.2832); ctx.fill();
+      if(res>0.5) line.push([px,py]);
     }
-    // draw the resolved signal line
-    if(linePts.length>1){
-      ctx.beginPath();
-      ctx.moveTo(linePts[0][0],linePts[0][1]);
-      for(var j=1;j<linePts.length;j++){
-        var a=linePts[j-1], b=linePts[j];
-        var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
-        ctx.quadraticCurveTo(a[0],a[1],mx,my);
-      }
-      ctx.strokeStyle='rgba(227,177,92,0.30)';
-      ctx.lineWidth=1.4;
-      ctx.stroke();
-    }
-    requestAnimationFrame(frame);
-  }
-  function staticDraw(){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<N;i++){
-      var p=pts[i], res=p.x<0.5?0:1;
-      var y=res? signalY(p.x): p.ny;
-      var col=mix(NOISE,GOLD,res);
-      ctx.beginPath(); ctx.fillStyle=col+(0.2+0.4*res)+')';
-      ctx.arc(p.x*W,y*H,res?1.7:1.2,0,6.2832); ctx.fill();
+    if(line.length>1){
+      ctx.beginPath(); ctx.moveTo(line[0][0],line[0][1]);
+      for(var j=1;j<line.length;j++){var a=line[j-1],b=line[j];ctx.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);}
+      ctx.strokeStyle='rgba('+accent[0]+','+accent[1]+','+accent[2]+',0.5)';
+      ctx.lineWidth=1.5; ctx.stroke();
     }
   }
+  function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);draw();}
   window.addEventListener('resize',resize,{passive:true});
+  if(window.matchMedia){window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);}
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   resize();
-  if(reduce){staticDraw();} else {requestAnimationFrame(frame);}
 
-  // scroll reveal
-  var obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target);} });
-  },{threshold:0.16});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.15});
   document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
 })();
 </script>
