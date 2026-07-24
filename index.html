@@ -56,10 +56,7 @@ a{color:inherit; text-decoration:none;}
 /* nav */
 nav{display:flex; align-items:center; justify-content:space-between; max-width:var(--maxw); margin:0 auto; padding:24px 32px;}
 .mark{display:flex; align-items:center; gap:.6rem; font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; font-size:1.03rem;}
-.glyph{width:12px; height:12px; position:relative; display:inline-block;}
-.glyph::before,.glyph::after{content:""; position:absolute; inset:0; background:var(--accent);}
-.glyph::before{clip-path:polygon(0 0,100% 0,0 100%); opacity:.5;}
-.glyph::after{clip-path:polygon(100% 0,100% 100%,0 100%);}
+.mark-icon{width:20px; height:20px; color:var(--accent); flex:0 0 auto; display:block;}
 .navlinks{display:flex; gap:28px; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; color:var(--fg-muted);}
 .navlinks a{transition:color .18s ease;}
 .navlinks a:hover{color:var(--accent);}
@@ -126,7 +123,7 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
 <body>
 <header>
   <nav>
-    <a class="mark" href="#top"><span class="glyph"></span>AlphaEnd&nbsp;Labs</a>
+    <a class="mark" href="#top"><svg class="mark-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M317.44 204.8 C215.04 143.36 102.4 230.4 153.6 325.12 C192 407.04 294.4 412.16 299.52 307.2 C307.2 253.44 337.92 220.16 401.92 145.92" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><circle cx="401.92" cy="145.92" r="33" fill="currentColor"/></svg>AlphaEnd&nbsp;Labs</a>
     <div class="navlinks">
       <a href="#about">About</a>
       <a href="#systems">Systems</a>
