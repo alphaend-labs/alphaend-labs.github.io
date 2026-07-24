@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaEnd Labs</title>
+  <meta name="description" content="AlphaEnd Labs — LLM-driven self-evolving quantitative factor research." />
+  <style>
+    /* ---- placeholder skeleton; homepage design pending ---- */
+    :root {
+      --bg: #ffffff;
+      --fg: #111418;
+      --muted: #5c6670;
+      --card: #f4f6f8;
+      --border: #e3e7eb;
+      --accent: #2b67c6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #9aa4ae;
+        --card: #161b22;
+        --border: #232a31;
+        --accent: #6ea8ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12vh 24px 6vh;
+    }
+    .brand { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .tagline { font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--muted); margin: 0.6rem 0 0; }
+    .projects { margin-top: 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      display: block; padding: 1.1rem 1.25rem; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 24px; text-align: center; color: var(--muted); font-size: .9rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .note { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">AlphaEnd Labs</h1>
+    <p class="tagline">LLM 驱动的自进化量化因子研究</p>
+
+    <!-- 占位项目卡片,首页定稿后替换 -->
+    <div class="projects">
+      <a class="card" href="https://github.com/alphaend-labs/alpha-loop">
+        <h3>alpha-loop</h3>
+        <p>LLM 自进化的日频量化因子挖掘框架</p>
+      </a>
+      <a class="card" href="https://github.com/alphaend-labs/stock-benchmark">
+        <h3>stock-benchmark</h3>
+        <p>时序模型选股评测台</p>
+      </a>
+    </div>
+
+    <p class="note">🚧 首页建设中 · Homepage in progress</p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/alphaend-labs">GitHub</a> ·
+    <a href="mailto:hello@alphaendlabs.com">hello@alphaendlabs.com</a>
+  </footer>
+</body>
+</html>
