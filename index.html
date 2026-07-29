@@ -83,8 +83,6 @@ section.block + section.block{border-top:1px solid var(--line);}
 .about-body{margin-top:30px; max-width:60ch; display:flex; flex-direction:column; gap:22px;}
 .about-body p{margin:0; font-size:clamp(1.06rem,1.7vw,1.24rem); line-height:1.62;}
 .about-body p.sub{font-size:1.02rem; color:var(--fg-muted);}
-.creed{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
-.creed span{font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em; color:var(--fg-muted); border:1px solid var(--line-strong); border-radius:999px; padding:6px 13px;}
 
 /* systems */
 .systems{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:8px;}
@@ -139,7 +137,7 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
       <span class="eyebrow">LLM-Driven Quantitative Factor Research</span>
       <h1>Where Noise Ends,<br><span class="accent">Alpha Begins.</span></h1>
       <p class="lead">AlphaEnd Labs applies large language models to quantitative factor discovery — searching wide, selecting hard, and keeping only the signal that survives out of sample.</p>
-      <p class="meta">A ten-person research lab.</p>
+      <p class="meta">A ten-person research lab · Open method, private alphas.</p>
     </div>
   </section>
 
@@ -153,13 +151,8 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
       <div class="label reveal">About</div>
       <h2 class="reveal">We mine the signal that survives the noise.</h2>
       <div class="about-body reveal">
-        <p>AlphaEnd Labs is a ten-person research lab bringing large language models to quantitative factor discovery. Our systems generate, mutate, and cross over factor hypotheses under structured quality gates — then distil them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
-        <p class="sub">We believe the edge comes from search breadth times selection discipline — not from any single factor being clever.</p>
-        <div class="creed">
-          <span>Search breadth</span>
-          <span>Selection discipline</span>
-          <span>Out-of-sample honesty</span>
-        </div>
+        <p>AlphaEnd Labs is a ten-person research lab building the systems that turn raw market data into deployable alpha. Today that work centers on LLM-driven factor discovery — generating, mutating, and crossing over hypotheses under structured quality gates, then distilling them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
+        <p><span class="accent">We think quant should be more open — the field advances when the tools are shared, even if the alphas aren't.</span> So we open-source the method, not the results: run the framework and mine your own.</p>
       </div>
     </div>
   </section>
@@ -170,10 +163,10 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
       <h2 class="reveal">What we build.</h2>
       <div class="systems reveal" style="margin-top:38px;">
         <a class="card" href="https://github.com/alphaend-labs/alpha-loop">
-          <span class="meta">Factor Generation</span>
+          <span class="meta">Factor Generation · Open Source</span>
           <h3>alpha-loop</h3>
-          <p>An LLM-driven, self-evolving factor-mining framework — diversified parallel search, trajectory-level evolution, and structured quality gates, distilled into a validated factor library.</p>
-          <span class="go">View repository →</span>
+          <p>An open-source, LLM-driven factor-mining framework — diversified parallel search, trajectory-level evolution, and structured quality gates. Bring your own model, universe, and data, and mine your own alphas.</p>
+          <span class="go">Run the framework →</span>
         </a>
         <a class="card" href="https://github.com/alphaend-labs/stock-benchmark">
           <span class="meta">Model Evaluation</span>
