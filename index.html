@@ -6,7 +6,20 @@
 <title>AlphaEnd Labs — Quantitative Factor Research</title>
 <meta name="description" content="AlphaEnd Labs — a ten-person research lab applying large language models to quantitative factor discovery." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script>
+/* 语言判定必须在渲染前完成：设好 <html lang>，非英文时先遮住 body，
+   避免中文访客看到一帧英文再被替换。英文是默认值，走这里等于不受影响。 */
+(function(){
+  var q=new URLSearchParams(location.search).get('lang');
+  var l=q||localStorage.getItem('lang')||'en';
+  if(l!=='zh') l='en';
+  if(q) try{localStorage.setItem('lang',l);}catch(e){}
+  document.documentElement.lang=(l==='zh'?'zh-Hans':'en');
+  if(l==='zh') document.documentElement.setAttribute('data-i18n-pending','');
+})();
+</script>
 <style>
+html[data-i18n-pending] body{visibility:hidden;}
 :root{
   --bg:#F7F9FB; --bg-elev:#FFFFFF; --bg-tint:#EEF3FB;
   --line:#E4E9F0; --line-strong:#D3DBE5;
@@ -60,6 +73,9 @@ nav{display:flex; align-items:center; justify-content:space-between; max-width:v
 .navlinks{display:flex; gap:28px; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; color:var(--fg-muted);}
 .navlinks a{transition:color .18s ease;}
 .navlinks a:hover{color:var(--accent);}
+.navright{display:flex; align-items:center; gap:28px;}
+.langtoggle{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; color:var(--fg-muted); background:transparent; border:1px solid var(--line-strong); border-radius:999px; padding:5px 13px; cursor:pointer; line-height:1.4; transition:color .18s ease, border-color .18s ease;}
+.langtoggle:hover{color:var(--accent); border-color:var(--accent);}
 @media(max-width:600px){.navlinks{display:none;}}
 
 /* hero */
@@ -113,6 +129,20 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
 .foot-links a:hover{color:var(--accent);}
 .legal{margin-top:44px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:var(--font-mono); font-size:.72rem; color:var(--fg-dim); letter-spacing:.03em;}
 
+/* 中文排版微调：CJK 字符更宽，ch 宽度要收窄；等宽大写的宽字距对中文不适用 */
+/* 标题靠 <br> 显式断行，中文下不再加 ch 宽度限制（会误伤含 Alpha 等拉丁词的行） */
+html[lang^="zh"] .hero h1{max-width:none; line-height:1.14; letter-spacing:-.01em;}
+html[lang^="zh"] .hero .lead{max-width:34ch;}
+html[lang^="zh"] .block h2{max-width:17ch; letter-spacing:0;}
+html[lang^="zh"] .about-body{max-width:38ch;}
+html[lang^="zh"] .foot .big{max-width:none; line-height:1.2; letter-spacing:-.01em;}
+html[lang^="zh"] .eyebrow,
+html[lang^="zh"] .label,
+html[lang^="zh"] .card .meta,
+html[lang^="zh"] .band .cap,
+html[lang^="zh"] .hero .meta,
+html[lang^="zh"] .roadmap{letter-spacing:.06em;}
+
 .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.2,.6,.2,1), transform .6s cubic-bezier(.2,.6,.2,1);}
 .reveal.in{opacity:1; transform:none;}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;}}
@@ -122,11 +152,14 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
 <header>
   <nav>
     <a class="mark" href="#top"><svg class="mark-icon" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#2A5BD7"/><g fill="#FFFFFF"><circle cx="158.72" cy="368.64" r="9" opacity="0.42"/><circle cx="174.08" cy="317.44" r="9" opacity="0.5"/><circle cx="153.6" cy="414.72" r="9" opacity="0.4"/><circle cx="197.12" cy="353.28" r="9" opacity="0.62"/><circle cx="207.36" cy="299.52" r="9" opacity="0.74"/></g><path d="M215.04 299.52 L281.6 256 L337.92 225.28 L401.92 140.8" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><circle cx="401.92" cy="140.8" r="30" fill="#FFFFFF"/></svg>AlphaEnd&nbsp;Labs</a>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#systems">Systems</a>
-      <a href="#approach">Approach</a>
-      <a href="#contact">Contact</a>
+    <div class="navright">
+      <div class="navlinks">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#systems" data-i18n="nav.systems">Systems</a>
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <button class="langtoggle" id="langtoggle" type="button" aria-label="Switch language">中文</button>
     </div>
   </nav>
 </header>
@@ -134,67 +167,67 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">LLM-Driven Quantitative Factor Research</span>
-      <h1>Where Noise Ends,<br><span class="accent">Alpha Begins.</span></h1>
-      <p class="lead">AlphaEnd Labs applies large language models to quantitative factor discovery — searching wide, selecting hard, and keeping only the signal that survives out of sample.</p>
-      <p class="meta">A ten-person research lab · Open method, private alphas.</p>
+      <span class="eyebrow" data-i18n="hero.eyebrow">LLM-Driven Quantitative Factor Research</span>
+      <h1 data-i18n-html="hero.title">Where Noise Ends,<br><span class="accent">Alpha Begins.</span></h1>
+      <p class="lead" data-i18n="hero.lead">AlphaEnd Labs applies large language models to quantitative factor discovery — searching wide, selecting hard, and keeping only the signal that survives out of sample.</p>
+      <p class="meta" data-i18n="hero.meta">A ten-person research lab · Open method, private alphas.</p>
     </div>
   </section>
 
   <div class="band">
     <canvas id="sig" aria-hidden="true"></canvas>
-    <span class="cap">Noise → Signal</span>
+    <span class="cap" data-i18n="band.cap">Noise → Signal</span>
   </div>
 
   <section class="block" id="about">
     <div class="wrap">
-      <div class="label reveal">About</div>
-      <h2 class="reveal">We mine the signal that survives the noise.</h2>
+      <div class="label reveal" data-i18n="about.label">About</div>
+      <h2 class="reveal" data-i18n="about.h2">We mine the signal that survives the noise.</h2>
       <div class="about-body reveal">
-        <p>AlphaEnd Labs is a ten-person research lab building the systems that turn raw market data into deployable alpha. Today that work centers on LLM-driven factor discovery — generating, mutating, and crossing over hypotheses under structured quality gates, then distilling them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
-        <p><span class="accent">We think quant should be more open — the field advances when the tools are shared, even if the alphas aren't.</span> So we open-source the method, not the results: run the framework and mine your own.</p>
+        <p data-i18n="about.p1">AlphaEnd Labs is a ten-person research lab building the systems that turn raw market data into deployable alpha. Today that work centers on LLM-driven factor discovery — generating, mutating, and crossing over hypotheses under structured quality gates, then distilling them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
+        <p data-i18n-html="about.p2"><span class="accent">We think quant should be more open — the field advances when the tools are shared, even if the alphas aren't.</span> So we open-source the method, not the results: run the framework and mine your own.</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="systems">
     <div class="wrap">
-      <div class="label reveal">Systems</div>
-      <h2 class="reveal">What we build.</h2>
+      <div class="label reveal" data-i18n="systems.label">Systems</div>
+      <h2 class="reveal" data-i18n="systems.h2">What we build.</h2>
       <div class="systems reveal" style="margin-top:38px;">
         <a class="card" href="https://github.com/alphaend-labs/alpha-loop">
-          <span class="meta">Factor Generation · Open Source</span>
+          <span class="meta" data-i18n="systems.c1.meta">Factor Generation · Open Source</span>
           <h3>alpha-loop</h3>
-          <p>An open-source, LLM-driven factor-mining framework — diversified parallel search, trajectory-level evolution, and structured quality gates. Bring your own model, universe, and data, and mine your own alphas.</p>
-          <span class="go">Run the framework →</span>
+          <p data-i18n="systems.c1.p">An open-source, LLM-driven factor-mining framework — diversified parallel search, trajectory-level evolution, and structured quality gates. Bring your own model, universe, and data, and mine your own alphas.</p>
+          <span class="go" data-i18n="systems.c1.go">Run the framework →</span>
         </a>
         <a class="card" href="https://github.com/alphaend-labs/stock-benchmark">
-          <span class="meta">Model Evaluation</span>
+          <span class="meta" data-i18n="systems.c2.meta">Model Evaluation</span>
           <h3>stock-benchmark</h3>
-          <p>A benchmark that pits time-series architectures against one another as alpha combiners — turning a factor library into a single prediction, then a cost-aware portfolio.</p>
-          <span class="go">View repository →</span>
+          <p data-i18n="systems.c2.p">A benchmark that pits time-series architectures against one another as alpha combiners — turning a factor library into a single prediction, then a cost-aware portfolio.</p>
+          <span class="go" data-i18n="systems.c2.go">View repository →</span>
         </a>
       </div>
-      <p class="roadmap reveal">On the roadmap — neutralization, portfolio construction, high-frequency signals, and end-to-end execution.</p>
+      <p class="roadmap reveal" data-i18n="systems.roadmap">On the roadmap — neutralization, portfolio construction, high-frequency signals, and end-to-end execution.</p>
     </div>
   </section>
 
   <section class="block" id="approach">
     <div class="wrap">
-      <div class="label reveal">Approach</div>
-      <h2 class="reveal">Method, not hype.</h2>
+      <div class="label reveal" data-i18n="approach.label">Approach</div>
+      <h2 class="reveal" data-i18n="approach.h2">Method, not hype.</h2>
       <div class="principles reveal" style="margin-top:38px;">
         <div class="pr">
-          <h4>Search breadth</h4>
-          <p>Every idea fans out into ten diversified planning directions, evolved through mutation and crossover — hundreds of candidates, not a handful.</p>
+          <h4 data-i18n="approach.p1.h">Breadth</h4>
+          <p data-i18n="approach.p1.p">Any single idea has a low chance of working — that's the base rate in quant research. The edge isn't a cleverer idea; it's covering more of the hypothesis space in the time you have.</p>
         </div>
         <div class="pr">
-          <h4>Selection discipline</h4>
-          <p>A multi-stage validated-pool pipeline — executable filtering, correlation de-duplication, adaptive thresholds — keeps only robust, low-correlation factors.</p>
+          <h4 data-i18n="approach.p2.h">Discipline</h4>
+          <p data-i18n="approach.p2.p">More ideas, more noise. A strong backtest is table stakes — the signal still has to hold across other periods and other universes, and not just restate something you already own.</p>
         </div>
         <div class="pr">
-          <h4>Evaluation hygiene</h4>
-          <p>Mining feedback and final evaluation are strictly separated. The test years are never seen during search — so the numbers mean what they say.</p>
+          <h4 data-i18n="approach.p3.h">Out-of-sample</h4>
+          <p data-i18n="approach.p3.p">The prettiest backtests are usually the most-tried ones. What you look at while researching and what you judge on must stay apart — or you're reporting overfitting, not return.</p>
         </div>
       </div>
     </div>
@@ -203,21 +236,71 @@ footer{border-top:1px solid var(--line); padding:64px 0 48px;}
   <footer id="contact">
     <div class="wrap">
       <div class="foot">
-        <div class="big">Where Noise Ends,<br><span class="accent">Alpha Begins.</span></div>
+        <div class="big" data-i18n-html="foot.big">Where Noise Ends,<br><span class="accent">Alpha Begins.</span></div>
         <div class="foot-links">
           <a href="mailto:hello@alphaendlabs.com">hello@alphaendlabs.com</a>
           <a href="https://github.com/alphaend-labs">github.com/alphaend-labs</a>
         </div>
       </div>
       <div class="legal">
-        <span>© 2026 AlphaEnd Labs</span>
+        <span data-i18n="foot.copyright">© 2026 AlphaEnd Labs</span>
         <span>alphaendlabs.com</span>
       </div>
     </div>
   </footer>
 </main>
 
+<script src="i18n/zh.js"></script>
 <script>
+/* 语言切换：URL 不变，只替换文本。英文以 HTML 原文为准，首次切换前先快照下来。 */
+(function(){
+  var DICT={zh:window.I18N_ZH||{}};
+  var LABEL={en:'中文', zh:'EN'};          /* 按钮显示的是「切过去」的语言 */
+  var TITLE={en:'Switch to Chinese', zh:'Switch to English'};
+  var nodes=document.querySelectorAll('[data-i18n],[data-i18n-html]');
+  var desc=document.querySelector('meta[name="description"]');
+  var btn=document.getElementById('langtoggle');
+  var en=null;
+
+  function snapshot(){
+    en={};
+    nodes.forEach(function(el){
+      var h=el.hasAttribute('data-i18n-html');
+      en[h?el.getAttribute('data-i18n-html'):el.getAttribute('data-i18n')]=h?el.innerHTML:el.textContent;
+    });
+    en['doc.title']=document.title;
+    if(desc) en['doc.desc']=desc.content;
+  }
+
+  function apply(lang){
+    if(!en) snapshot();
+    var d=lang==='en'?en:DICT[lang]||{};
+    nodes.forEach(function(el){
+      var h=el.hasAttribute('data-i18n-html');
+      var k=h?el.getAttribute('data-i18n-html'):el.getAttribute('data-i18n');
+      var v=d[k];
+      if(v==null) v=en[k];               /* 中文缺 key 时回落英文，不留空白 */
+      if(v==null) return;
+      if(h) el.innerHTML=v; else el.textContent=v;
+    });
+    var t=d['doc.title']||en['doc.title']; if(t) document.title=t;
+    var m=d['doc.desc']||en['doc.desc']; if(desc&&m) desc.content=m;
+    document.documentElement.lang=(lang==='zh'?'zh-Hans':'en');
+    if(btn){btn.textContent=LABEL[lang]; btn.setAttribute('aria-label',TITLE[lang]);}
+    try{localStorage.setItem('lang',lang);}catch(e){}
+  }
+
+  var cur=document.documentElement.lang.indexOf('zh')===0?'zh':'en';
+  snapshot();
+  if(cur==='zh') apply('zh'); else if(btn) btn.textContent=LABEL.en;
+  document.documentElement.removeAttribute('data-i18n-pending');
+
+  if(btn) btn.addEventListener('click',function(){
+    cur=(cur==='zh'?'en':'zh');
+    apply(cur);
+  });
+})();
+
 (function(){
   var canvas=document.getElementById('sig'); if(!canvas) return;
   var ctx=canvas.getContext('2d'); var W,H,DPR;
