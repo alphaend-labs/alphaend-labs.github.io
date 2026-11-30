@@ -26,8 +26,3 @@ python3 -m http.server 8000
 4. DNS(建议托管在 Cloudflare):
    - apex `alphaendlabs.com` → GitHub Pages(A 记录指向 Pages IP,或用 Cloudflare 的 CNAME flattening);
    - 把 `alphaend-labs.com` 做 301 永久重定向到 `alphaendlabs.com`。
-
-## 待办
-
-- [ ] 首页设计(定位语 / 项目卡片 / research / 联系方式)
-- [ ] 预留子域名入口:`bench.`(评测榜单)、`docs.`(文档)
