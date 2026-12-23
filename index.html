@@ -109,6 +109,9 @@ a.card:hover{border-color:var(--accent); transform:translateY(-3px); box-shadow:
 .card p{margin:0; color:var(--fg-muted); font-size:.98rem; line-height:1.58; flex:1;}
 .card .go{font-family:var(--font-mono); font-size:.76rem; color:var(--accent); display:inline-flex; align-items:center; gap:8px; transition:gap .18s ease;}
 a.card:hover .go{gap:12px;}
+.card .links{display:flex; flex-wrap:wrap; gap:8px 22px;}
+.card .links a{font-family:var(--font-mono); font-size:.76rem; color:var(--accent); transition:opacity .18s ease;}
+.card .links a:hover{opacity:.7;}
 .roadmap{margin-top:20px; font-family:var(--font-mono); font-size:.8rem; color:var(--fg-dim); letter-spacing:.02em;}
 
 /* approach */
@@ -155,6 +158,7 @@ html[lang^="zh"] .roadmap{letter-spacing:.06em;}
     <div class="navright">
       <div class="navlinks">
         <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
         <a href="#systems" data-i18n="nav.systems">Systems</a>
         <a href="#approach" data-i18n="nav.approach">Approach</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -184,8 +188,36 @@ html[lang^="zh"] .roadmap{letter-spacing:.06em;}
       <div class="label reveal" data-i18n="about.label">About</div>
       <h2 class="reveal" data-i18n="about.h2">We mine the signal that survives the noise.</h2>
       <div class="about-body reveal">
-        <p data-i18n="about.p1">AlphaEnd Labs is a ten-person research lab building the systems that turn raw market data into deployable alpha. Today that work centers on LLM-driven factor discovery — generating, mutating, and crossing over hypotheses under structured quality gates, then distilling them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
-        <p data-i18n-html="about.p2"><span class="accent">We think quant should be more open — the field advances when the tools are shared, even if the alphas aren't.</span> So we open-source the method, not the results: run the framework and mine your own.</p>
+        <p data-i18n="about.p1">AlphaEnd Labs is a ten-person research lab building the systems that turn raw market data into deployable alpha. Today that work centers on LLM-driven factor discovery — training models that write factors, generating, mutating, and crossing over hypotheses under structured quality gates, then distilling them into a compact library of low-correlation alphas, evaluated with the discipline of a trading desk.</p>
+        <p data-i18n-html="about.p2"><span class="accent">We think quant should be more open — the field advances when the tools are shared, even if the alphas aren't.</span> So we open-source the method, not the results: the code, the models and the papers are public — run them and mine your own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="label reveal" data-i18n="research.label">Research</div>
+      <h2 class="reveal" data-i18n="research.h2">Papers and open models.</h2>
+      <div class="systems reveal" style="margin-top:38px;">
+        <div class="card">
+          <span class="meta" data-i18n="research.r1.meta">Paper · arXiv 2612.23219 · Model</span>
+          <h3>CoCo-Alpha</h3>
+          <p data-i18n="research.r1.p">A single 4B agent that learns to mine alphas by interacting with the market. It distills its own histories into alpha-skills and acts as its own teacher, token by token — no multi-agent setup or external memory at deployment. On unseen CSI500 seeds it keeps an annualized excess return of 0.407 (IR 3.66) out of window, where the frontier-LLM baselines turn negative.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.23219" data-i18n="research.r1.paper">Paper →</a>
+            <a href="https://huggingface.co/alphaend-labs/coco-alpha-4b-1.0" data-i18n="research.r1.model">Model →</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="meta" data-i18n="research.r2.meta">Technical Report · Models · Benchmark</span>
+          <h3>FactorLLM 1.0</h3>
+          <p data-i18n="research.r2.p">Qwen3.8-27B fine-tuned for factor mining — turning a research idea into an executable factor and explaining how it was built. Three variants, each trained on 200 examples from research reports, factor libraries or backtest-screened distillation, are scored on formula knowledge, judged answers and Qlib backtests. Each improves on the base in different places; none wins everywhere.</p>
+          <div class="links">
+            <a href="/assets/factorllm-1.0-technical-report.pdf" data-i18n="research.r2.report">Report (PDF) →</a>
+            <a href="https://huggingface.co/alphaend-labs" data-i18n="research.r2.models">Models →</a>
+            <a href="https://github.com/alphaend-labs/factorllm-benchmark" data-i18n="research.r2.bench">Benchmark →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -206,6 +238,12 @@ html[lang^="zh"] .roadmap{letter-spacing:.06em;}
           <h3>alpha-kernel</h3>
           <p data-i18n="systems.c2.p">A contract layer and model benchmark on top of Qlib that makes factor and model experiments on A-share data comparable, auditable and reproducible. Every comparison is locked and fingerprinted, backtests reconcile with Qlib's own, look-ahead guards fail closed, and one operator registry is built for machine-written factors.</p>
           <span class="go" data-i18n="systems.c2.go">View on GitHub →</span>
+        </a>
+        <a class="card" href="https://github.com/alphaend-labs/factorllm-benchmark">
+          <span class="meta" data-i18n="systems.c3.meta">Evaluation · Open Source · Apache-2.0</span>
+          <h3>factorllm-benchmark</h3>
+          <p data-i18n="systems.c3.p">An evaluation suite for LLM factor mining: 250 Chinese questions in three tiers — formula knowledge, structured modification and open-ended mining — scored by formula matching, an LLM judge and Qlib backtests on alpha-kernel. Runs against OpenAI-compatible APIs or local Hugging Face and ModelScope weights.</p>
+          <span class="go" data-i18n="systems.c3.go">Run the benchmark →</span>
         </a>
       </div>
       <p class="roadmap reveal" data-i18n="systems.roadmap">Next — intraday factors, portfolio construction, and end-to-end execution.</p>
@@ -241,6 +279,7 @@ html[lang^="zh"] .roadmap{letter-spacing:.06em;}
           <a href="mailto:hello@alphaendlabs.com">hello@alphaendlabs.com</a>
           <a href="https://github.com/alphaend-labs">github.com/alphaend-labs</a>
           <a href="https://huggingface.co/alphaend-labs">huggingface.co/alphaend-labs</a>
+          <a href="https://modelscope.cn/organization/alphaendlabs">modelscope.cn/organization/alphaendlabs</a>
           <a href="https://pypi.org/org/alphaend-labs/">pypi.org/org/alphaend-labs</a>
         </div>
       </div>
