@@ -28,11 +28,9 @@ window.I18N_ZH = {
   "research.r1.meta": "论文 · arXiv 2612.23219 · 模型",
   "research.r1.p": "一个 4B 的单体智能体，在与市场的交互中学会挖 Alpha：把自己的交互历史总结成 alpha-skills，再以此做自己的老师，逐 token 自蒸馏；部署时不需要多智能体编排，也不需要外部记忆。在 CSI500 的未见种子上，窗口外年化超额收益仍有 0.407（IR 3.66），而前沿大模型驱动的基线都转为负值。",
   "research.r1.paper": "论文 →",
-  "research.r1.model": "模型 →",
   "research.r2.meta": "技术报告 · 模型 · 评测",
   "research.r2.p": "在 Qwen3.8-27B 上微调的因子挖掘模型：把研究想法写成可执行的因子，并讲清楚它是怎么构造的。三个变体各用 200 条样本训练，分别来自研报、因子库和经回测筛选的强模型蒸馏，从公式知识、答案质量和 Qlib 回测三方面评测。各变体在不同维度上超过基座，没有哪个全面领先。",
   "research.r2.report": "技术报告（PDF）→",
-  "research.r2.models": "模型 →",
   "research.r2.bench": "评测集 →",
 
   "systems.label": "系统",
