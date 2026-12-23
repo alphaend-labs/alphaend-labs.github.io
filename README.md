@@ -10,7 +10,7 @@ i18n/zh.js      # 中文文案,按 key 覆盖 index.html 里的英文
 favicon.svg     # 站点图标(与导航标记统一)
 CNAME           # 自定义域名:alphaendlabs.com
 .nojekyll       # 跳过 GitHub Pages 的 Jekyll 处理,纯静态直出
-assets/         # 图片等静态资源(暂空)
+assets/         # 静态资源:factorllm-1.0-technical-report.pdf(FactorLLM 1.0 技术报告)
 ```
 
 ## 中英文维护
